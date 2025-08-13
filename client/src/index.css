@@ -1,0 +1,193 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* 브랜드 색상 - 일이시 플랫폼 전용 */
+  --primary: 25 80% 65%;           /* #FF8C42 오렌지 */
+  --primary-foreground: 0 0% 100%; /* 흰색 */
+  --secondary: 44 50% 92%;         /* #FFFEF0 연한 크림 */
+  --secondary-foreground: 25 15% 25%; /* 다크 그레이 */
+  
+  /* 배경 색상 */
+  --background: 60 100% 97%;       /* #FFFFFF 기본 배경 */
+  --foreground: 225 6% 19%;        /* #2F3036 텍스트 */
+  
+  /* 카드 및 UI 요소 */
+  --card: 60 100% 97%;
+  --card-foreground: 225 6% 19%;
+  --popover: 60 100% 97%;
+  --popover-foreground: 225 6% 19%;
+  
+  /* 상태별 색상 */
+  --muted: 44 30% 90%;             /* 연한 베이지 */
+  --muted-foreground: 225 6% 45%;
+  --accent: 44 50% 92%;            /* 액센트 크림 */
+  --accent-foreground: 225 6% 19%;
+  
+  /* 시스템 색상 */
+  --destructive: 0 84.2% 60.2%;    /* 빨간색 */
+  --destructive-foreground: 60 100% 97%;
+  --border: 44 20% 85%;            /* 연한 베이지 보더 */
+  --input: 44 20% 85%;
+  --ring: 25 80% 65%;              /* 포커스 링 */
+  --radius: 0.5rem;
+  
+  /* 차트 색상 */
+  --chart-1: 25 80% 65%;           /* 메인 오렌지 */
+  --chart-2: 44 50% 75%;           /* 연한 크림 */
+  --chart-3: 35 60% 70%;           /* 중간 오렌지 */
+  --chart-4: 45 45% 80%;           /* 밝은 베이지 */
+  --chart-5: 30 55% 85%;           /* 연한 오렌지 */
+  
+  /* 브랜드별 특수 색상 */
+  --brand-orange: 25 80% 65%;      /* #FF8C42 */
+  --brand-cream: 44 50% 92%;       /* #FFFEF0 */
+  --brand-beige: 41 35% 85%;       /* #D4B896 */
+  --brand-brown: 33 25% 75%;       /* #C4A373 */
+  
+  /* 시니어 친화적 색상 */
+  --senior-warm: 35 60% 70%;       /* 따뜻한 톤 */
+  --senior-calm: 44 30% 90%;       /* 차분한 톤 */
+  --senior-trust: 25 80% 65%;      /* 신뢰감 있는 톤 */
+}
+
+.dark {
+  --background: 222.2 84% 4.9%;
+  --foreground: 210 40% 98%;
+  --card: 222.2 84% 4.9%;
+  --card-foreground: 210 40% 98%;
+  --popover: 222.2 84% 4.9%;
+  --popover-foreground: 210 40% 98%;
+  --primary: 217.2 91.2% 59.8%;
+  --primary-foreground: 222.2 84% 4.9%;
+  --secondary: 217.2 32.6% 17.5%;
+  --secondary-foreground: 210 40% 98%;
+  --muted: 217.2 32.6% 17.5%;
+  --muted-foreground: 215 20.2% 65.1%;
+  --accent: 217.2 32.6% 17.5%;
+  --accent-foreground: 210 40% 98%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 217.2 32.6% 17.5%;
+  --input: 217.2 32.6% 17.5%;
+  --ring: 224.3 76.3% 94.1%;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+body {
+  color: hsl(var(--foreground));
+  background: hsl(var(--background));
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Web App Typography Scale - Compact and Professional */
+.text-headline {
+  font-size: 1.5rem; /* 24px */
+  line-height: 1.875rem; /* 30px */
+  font-weight: 700;
+}
+
+.text-title {
+  font-size: 1.25rem; /* 20px */
+  line-height: 1.75rem; /* 28px */
+  font-weight: 600;
+}
+
+.text-heading {
+  font-size: 1.125rem; /* 18px */
+  line-height: 1.625rem; /* 26px */
+  font-weight: 600;
+}
+
+.text-body {
+  font-size: 0.875rem; /* 14px */
+  line-height: 1.25rem; /* 20px */
+  font-weight: 400;
+}
+
+.text-label {
+  font-size: 0.8125rem; /* 13px */
+  line-height: 1.125rem; /* 18px */
+  font-weight: 500;
+}
+
+.text-caption {
+  font-size: 0.75rem; /* 12px */
+  line-height: 1rem; /* 16px */
+  font-weight: 400;
+}
+
+/* Web App Card Design - Cleaner and More Compact */
+.card-web {
+  @apply bg-white dark:bg-gray-900 rounded-lg shadow-sm border border-gray-200 dark:border-gray-800 p-4;
+}
+
+.card-compact {
+  @apply bg-white dark:bg-gray-900 rounded-md border border-gray-200 dark:border-gray-800 p-3;
+}
+
+/* Status badges - Smaller for web */
+.status-badge {
+  @apply inline-flex items-center px-2 py-1 rounded text-xs font-medium;
+}
+
+.status-success {
+  @apply bg-green-50 text-green-700 dark:bg-green-900 dark:text-green-300;
+}
+
+.status-warning {
+  @apply bg-yellow-50 text-yellow-700 dark:bg-yellow-900 dark:text-yellow-300;
+}
+
+.status-error {
+  @apply bg-red-50 text-red-700 dark:bg-red-900 dark:text-red-300;
+}
+
+.status-info {
+  @apply bg-[#FFFEF0] text-[#FF8C42] dark:bg-[#FFFEF0] dark:text-[#FF8C42];
+}
+
+/* Professional color palette */
+.text-primary {
+  @apply text-[#FF8C42] dark:text-[#FF8C42];
+}
+
+.bg-primary {
+  @apply bg-[#FF8C42] hover:bg-[#FF8C42]/90 dark:bg-[#FF8C42] dark:hover:bg-[#FF8C42]/90;
+}
+
+.gradient-primary {
+  @apply bg-gradient-to-r from-[#FF8C42] to-[#FF8C42]/90 dark:from-[#FF8C42] dark:to-[#FF8C42]/90;
+}
+
+/* Web app layout helpers */
+.container-web {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+.sidebar-width {
+  width: 240px;
+}
+
+.main-content {
+  margin-left: 240px;
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    margin-left: 0;
+  }
+}

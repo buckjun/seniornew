@@ -1,0 +1,41 @@
+{
+  "services": {
+    "api": {
+      "name": "API Server",
+      "port": 5009,
+      "command": "tsx server/index.ts",
+      "env": {
+        "NODE_ENV": "development",
+        "PORT": "5009"
+      },
+      "description": "통합 API 서버 (개인회원 + 기업회원)"
+    },
+    "client": {
+      "name": "Client (Vite)",
+      "port": 5175,
+      "command": "vite --port 5175",
+      "env": {
+        "NODE_ENV": "development"
+      },
+      "description": "React 클라이언트 개발 서버"
+    },
+    "ai": {
+      "name": "AI Service",
+      "port": 5010,
+      "command": "echo 'AI Service placeholder'",
+      "env": {
+        "NODE_ENV": "development",
+        "PORT": "5010"
+      },
+      "description": "AI/ML 관련 서비스 (필요시 별도 실행)"
+    }
+  },
+  "development": {
+    "required": ["api", "client"],
+    "optional": ["ai"]
+  },
+  "production": {
+    "required": ["api"],
+    "optional": []
+  }
+}
